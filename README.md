@@ -11,6 +11,11 @@
     <img src="https://img.shields.io/discord/947849283514814486?style=for-the-badge&logo=discord" alt="Chat on Discord">
 </a>    
 
+<div align="center">
+<h4>Fork downloads:</h4>
+<img src="https://img.shields.io/github/downloads/Smer4k/ProjectMER/total?style=for-the-badge&logo=github" alt="Downloads">
+</div>
+
 </div>
 
 # Installation
@@ -20,6 +25,27 @@ Once your plugin will load, it will create directory `LapAPI-beta/configs/Projec
 **[Full MER tutorial](https://docs.google.com/document/d/10V2PnqobeBFb2xTFIHSGmM2KK9_h2wethiVQdcjyhGc/edit?usp=sharing)**
 
 **More support can be found on a [Discord](https://discord.gg/JwAfeSd79u) server**
+
+# New in the fork
+
+- Waypoints are fixed
+- Added all objects from AdminToys, Doors, MirrorObjects, Clutter, PlayerBlocker, CullingParent and Trigger for schematics in Unity
+- Actions for Trigger and Interactable (as in AMERT, but more simplified and less functional)
+- Cooldown for teleports is now different for each player
+- Clutter - spawn an object with some chance
+- PlayerBlocker - blocks the player, but not objects and bullets.
+- CullingParent - optimization for schematics, removes the rendering of child objects if they have disappeared behind the fog distances. (Works on the client side)
+- Trigger - is triggered when the player enters/exits and he is still in it. (For actions or plugins)
+- It is possible to spawn a schematic from another path (for plugins)
+- New parameters Flicker and FlickerZone have been added for light sources, they make light sources react to the power outages in the room and Scp 2176
+- You can edit the MovementSmoothing parameter for each object (responsible for the smooth movement of the object locally for the player)
+- AudioPlayer - plays a sound/music (need AudioProjectMER or other plugin to work)
+
+# AudioProjectMER
+AudioProjectMER is a plugin that allows you to play music/sounds in the game. It is required for the AudioPlayer object to work.
+
+**Required dependencies:**
+- [SecretLabNAudio](https://github.com/Axwabo/SecretLabNAudio)
 
 # Credits
 - Plugin made by [Michal78900](https://github.com/Michal78900)
