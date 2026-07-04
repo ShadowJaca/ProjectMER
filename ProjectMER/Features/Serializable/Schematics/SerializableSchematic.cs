@@ -21,7 +21,7 @@ public class SerializableSchematic : SerializableObject, IIndicatorDefinition
 	public string? FolderPath { get; init; }
 	public string SchematicName { get; set; } = "None";
 
-	public override GameObject? SpawnOrUpdateObject(Room? room = null, GameObject? instance = null)
+	public override GameObject? SpawnOrUpdateObject(Exiled.API.Features.Room? room = null, GameObject? instance = null)
 	{
 		PrimitiveObjectToy schematic = instance == null ? UnityEngine.Object.Instantiate(PrefabManager.PrimitiveObject) : instance.GetComponent<PrimitiveObjectToy>();
 		schematic.NetworkPrimitiveFlags = PrimitiveFlags.None;
@@ -154,7 +154,7 @@ public class SerializableSchematic : SerializableObject, IIndicatorDefinition
 	public void UpdatePositionCustomObjects(PrimitiveObjectToy instance) => UpdatePositionCustomObjects(instance.gameObject);
 	
 	// This is necessary so that the schematic can be removed using a toolgun.
-	public GameObject SpawnOrUpdateIndicator(Room room, GameObject? instance = null)
+	public GameObject SpawnOrUpdateIndicator(Exiled.API.Features.Room room, GameObject? instance = null)
 	{
 		PrimitiveObjectToy root;
 		Vector3 position = room.GetAbsolutePosition(Position);

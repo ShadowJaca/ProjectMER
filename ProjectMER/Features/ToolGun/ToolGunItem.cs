@@ -35,7 +35,7 @@ public class ToolGunItem
 		{ ToolGunObjectType.Teleport, typeof(SerializableTeleport) },
 		{ ToolGunObjectType.Interactable, typeof(SerializableInteractable) },
 		{ ToolGunObjectType.Waypoint, typeof(SerializableWaypoint) },
-		{ ToolGunObjectType.Prefab, typeof(SerializablePrefab) }
+		{ ToolGunObjectType.Prefab, typeof(SerializablePrefab) },
 		{ ToolGunObjectType.PlayerBlocker, typeof(SerializablePlayerBlocker) }
 	};
 

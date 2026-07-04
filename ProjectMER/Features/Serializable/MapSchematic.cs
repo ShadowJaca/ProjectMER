@@ -148,7 +148,7 @@ public class MapSchematic
 			}
 		}
 
-		ListPool<Room>.Shared.Return(rooms);
+		ListPool<Exiled.API.Features.Room>.Shared.Return(rooms);
 	}
 
 	public void DestroyObject(string id)

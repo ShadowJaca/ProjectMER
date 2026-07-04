@@ -69,6 +69,21 @@ public static class PrefabManager
 	public static GameObject PipesLongOpenConnector { get; private set; }
 	public static GameObject Sinkhole { get; private set; }
 	public static GameObject TantrumObjBrownCandy { get; private set; }
+	
+	public static GameObject GetMirrorPrefab(PrefabType type)
+	{
+		return type switch
+		{
+			PrefabType.SimpleBoxesOpenConnector => SimpleBoxesOpenConnector,
+			PrefabType.PipesShortOpenConnector => PipesShortOpenConnector,
+			PrefabType.BoxesLadderOpenConnector => BoxesLadderOpenConnector,
+			PrefabType.TankSupportedShelfOpenConnector => TankSupportedShelfOpenConnector,
+			PrefabType.AngledFencesOpenConnector => AngledFencesOpenConnector,
+			PrefabType.HugeOrangePipesOpenConnector => HugeOrangePipesOpenConnector,
+			PrefabType.PipesLongOpenConnector => PipesLongOpenConnector,
+			_ => throw new InvalidOperationException(),
+		};
+	}
 
 	public static void RegisterPrefabs()
 	{

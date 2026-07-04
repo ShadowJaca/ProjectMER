@@ -1,6 +1,5 @@
+using Exiled.API.Enums;
 using Interactables.Interobjects.DoorUtils;
-using LabApi.Features.Wrappers;
-using MapGeneration;
 using MEC;
 using PlayerRoles;
 using ProjectMER.Features.Enums;
@@ -14,6 +13,8 @@ using UnityEngine;
 using Utf8Json;
 using YamlDotNet.Core;
 using CameraType = ProjectMER.Features.Enums.CameraType;
+using DoorType = ProjectMER.Features.Enums.DoorType;
+using LockerType = ProjectMER.Features.Enums.LockerType;
 
 namespace ProjectMER.Features;
 
@@ -55,9 +56,9 @@ public static class MapUtils
 				    BlockType.CullingParent) 
 					continue;
 				var transform = mapObject.GetComponent<SchematicObject>().ObjectFromId[block.ObjectId];
-				Room room = RoomExtensions.GetRoomAtPosition(transform.position);
+				Exiled.API.Features.Room room = RoomExtensions.GetRoomAtPosition(transform.position);
 
-				var position = room.Name == RoomName.Outside ? transform.position : room.Transform.InverseTransformPoint(transform.position);
+				var position = room.Type == RoomType.Surface ? transform.position : room.Transform.InverseTransformPoint(transform.position);
 				string roomId = room.GetRoomStringId();
 
 				ToolGunObjectType type = block.BlockType switch

@@ -430,7 +430,7 @@ public class SchematicBlockData
 
 	private GameObject CreateDoor()
 	{
-		DoorVariant prefab = (DoorType)Convert.ToInt32(Properties["DoorType"]) switch
+		GameObject prefab = (DoorType)Convert.ToInt32(Properties["DoorType"]) switch
 		{
 			DoorType.Hcz or DoorType.HeavyContainmentDoor => PrefabManager.DoorHcz,
 			DoorType.Bulkdoor or DoorType.HeavyBulkDoor => PrefabManager.DoorHeavyBulk,
@@ -440,7 +440,8 @@ public class SchematicBlockData
 			_ => PrefabManager.DoorEz
 		};
 
-		DoorVariant doorVariant = GameObject.Instantiate(prefab);
+		GameObject gameObject = GameObject.Instantiate(prefab);
+		DoorVariant doorVariant = gameObject.GetComponent<DoorVariant>();
 		if (doorVariant.TryGetComponent(out DoorRandomInitialStateExtension doorRandomInitialStateExtension))
 			GameObject.Destroy(doorRandomInitialStateExtension);
 
@@ -584,9 +585,9 @@ public class SchematicBlockData
 
 	private GameObject CreateMirrorPrefab()
 	{
-		var type = (MirrorPrefabType)Convert.ToInt32(Properties["MirrorType"]);
+		var type = (PrefabType)Convert.ToInt32(Properties["PrefabType"]);
 		var prefab = PrefabManager.GetMirrorPrefab(type);
-		return GameObject.Instantiate(prefab);
+		return (GameObject) GameObject.Instantiate(prefab);
 	}
 
 	private GameObject? CreateClutter()

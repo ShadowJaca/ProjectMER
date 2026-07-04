@@ -47,48 +47,75 @@
       <Compile Include="ReloadShortClipsCommand.cs" />
     </ItemGroup>
     <ItemGroup>
-      <Reference Include="Assembly-CSharp">
-        <HintPath>..\..\..\DLL\publicized_assemblies\Assembly-CSharp_publicized.dll</HintPath>
+      <Reference Include="Assembly-CSharp, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+        <HintPath>..\packages\ExMod.Exiled.9.14.2\lib\net48\Assembly-CSharp-Publicized.dll</HintPath>
       </Reference>
       <Reference Include="Assembly-CSharp-firstpass">
-        <HintPath>..\..\..\DLL\Assembly-CSharp-firstpass.dll</HintPath>
+        <HintPath>$(EXILED_REFERENCES)\Assembly-CSharp-firstpass.dll</HintPath>
       </Reference>
-      <Reference Include="CommandSystem.Core">
-        <HintPath>..\..\..\DLL\CommandSystem.Core.dll</HintPath>
+      <Reference Include="CommandSystem.Core, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+        <HintPath>..\packages\ExMod.Exiled.9.14.2\lib\net48\CommandSystem.Core.dll</HintPath>
       </Reference>
-      <Reference Include="LabApi">
-        <HintPath>..\..\..\DLL\LabApi.dll</HintPath>
+      <Reference Include="Exiled.API, Version=9.14.2.0, Culture=neutral, processorArchitecture=Amd64">
+        <HintPath>..\packages\ExMod.Exiled.9.14.2\lib\net48\Exiled.API.dll</HintPath>
       </Reference>
-      <Reference Include="NAudio.Core">
-        <HintPath>..\..\..\DLL\SecretLabNAudio\NAudio.Core.dll</HintPath>
+      <Reference Include="Exiled.CreditTags, Version=9.14.2.0, Culture=neutral, processorArchitecture=Amd64">
+        <HintPath>..\packages\ExMod.Exiled.9.14.2\lib\net48\Exiled.CreditTags.dll</HintPath>
+      </Reference>
+      <Reference Include="Exiled.CustomItems, Version=9.14.2.0, Culture=neutral, processorArchitecture=Amd64">
+        <HintPath>..\packages\ExMod.Exiled.9.14.2\lib\net48\Exiled.CustomItems.dll</HintPath>
+      </Reference>
+      <Reference Include="Exiled.CustomRoles, Version=9.14.2.0, Culture=neutral, processorArchitecture=Amd64">
+        <HintPath>..\packages\ExMod.Exiled.9.14.2\lib\net48\Exiled.CustomRoles.dll</HintPath>
+      </Reference>
+      <Reference Include="Exiled.Events, Version=9.14.2.0, Culture=neutral, processorArchitecture=Amd64">
+        <HintPath>..\packages\ExMod.Exiled.9.14.2\lib\net48\Exiled.Events.dll</HintPath>
+      </Reference>
+      <Reference Include="Exiled.Loader, Version=9.14.2.0, Culture=neutral, processorArchitecture=Amd64">
+        <HintPath>..\packages\ExMod.Exiled.9.14.2\lib\net48\Exiled.Loader.dll</HintPath>
+      </Reference>
+      <Reference Include="Exiled.Permissions, Version=9.14.2.0, Culture=neutral, processorArchitecture=Amd64">
+        <HintPath>..\packages\ExMod.Exiled.9.14.2\lib\net48\Exiled.Permissions.dll</HintPath>
+      </Reference>
+      <Reference Include="LabApi, Version=1.1.6.1, Culture=neutral, processorArchitecture=Amd64">
+        <HintPath>..\packages\Northwood.LabAPI.1.1.6.1\lib\net48\LabApi.dll</HintPath>
+      </Reference>
+      <Reference Include="NAudio.Core, Version=2.2.1.0, Culture=neutral, PublicKeyToken=e279aa5131008a41, processorArchitecture=MSIL">
+        <HintPath>..\packages\NAudio.Core.2.2.1\lib\netstandard2.0\NAudio.Core.dll</HintPath>
       </Reference>
       <Reference Include="NAudio.Vorbis">
-        <HintPath>..\..\..\DLL\SecretLabNAudio\NAudio.Vorbis.dll</HintPath>
+        <HintPath>$(EXILED_REFERENCES)\NAudio.Vorbis.dll</HintPath>
       </Reference>
       <Reference Include="NLayer">
-        <HintPath>..\..\..\DLL\SecretLabNAudio\NLayer.dll</HintPath>
+        <HintPath>$(EXILED_REFERENCES)\NLayer.dll</HintPath>
       </Reference>
       <Reference Include="NLayer.NAudioSupport">
-        <HintPath>..\..\..\DLL\SecretLabNAudio\NLayer.NAudioSupport.dll</HintPath>
+        <HintPath>$(EXILED_REFERENCES)\NLayer.NAudioSupport.dll</HintPath>
+      </Reference>
+      <Reference Include="NorthwoodLib, Version=1.4.0.0, Culture=neutral, processorArchitecture=MSIL">
+        <HintPath>..\packages\ExMod.Exiled.9.14.2\lib\net48\NorthwoodLib.dll</HintPath>
       </Reference>
       <Reference Include="NVorbis">
-        <HintPath>..\..\..\DLL\SecretLabNAudio\NVorbis.dll</HintPath>
+        <HintPath>$(EXILED_REFERENCES)\NVorbis.dll</HintPath>
       </Reference>
-      <Reference Include="SecretLabNAudio.Core">
-        <HintPath>..\..\..\DLL\SecretLabNAudio\SecretLabNAudio.Core.dll</HintPath>
+      <Reference Include="SecretLabNAudio.Core, Version=2.1.0.0, Culture=neutral, processorArchitecture=Amd64">
+        <HintPath>..\packages\SecretLabNAudio.Core.2.1.0\lib\net48\SecretLabNAudio.Core.dll</HintPath>
       </Reference>
       <Reference Include="System" />
       <Reference Include="System.ValueTuple">
-        <HintPath>..\..\..\DLL\SecretLabNAudio\System.ValueTuple.dll</HintPath>
+        <HintPath>$(EXILED_REFERENCES)\System.ValueTuple.dll</HintPath>
       </Reference>
       <Reference Include="UnityEngine">
-        <HintPath>..\..\..\DLL\UnityEngine.dll</HintPath>
+        <HintPath>$(EXILED_REFERENCES)\UnityEngine.dll</HintPath>
       </Reference>
       <Reference Include="UnityEngine.CoreModule">
-        <HintPath>..\..\..\DLL\UnityEngine.CoreModule.dll</HintPath>
+        <HintPath>$(EXILED_REFERENCES)\UnityEngine.CoreModule.dll</HintPath>
       </Reference>
       <Reference Include="UnityEngine.PhysicsModule">
-        <HintPath>..\..\..\DLL\UnityEngine.PhysicsModule.dll</HintPath>
+        <HintPath>$(EXILED_REFERENCES)\UnityEngine.PhysicsModule.dll</HintPath>
+      </Reference>
+      <Reference Include="YamlDotNet, Version=11.0.0.0, Culture=neutral, PublicKeyToken=ec19458f3c15af5e, processorArchitecture=MSIL">
+        <HintPath>..\packages\YamlDotNet.11.0.1\lib\net45\YamlDotNet.dll</HintPath>
       </Reference>
     </ItemGroup>
     <ItemGroup>
@@ -96,6 +123,10 @@
         <Project>{1d639f1d-09f4-43a5-bbff-950a3bd2f111}</Project>
         <Name>ProjectMER</Name>
       </ProjectReference>
+    </ItemGroup>
+    <ItemGroup>
+      <None Include="App.config" />
+      <None Include="packages.config" />
     </ItemGroup>
     <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets"/>
     <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

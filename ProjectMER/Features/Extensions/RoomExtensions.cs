@@ -1,4 +1,5 @@
 using Exiled.API.Enums;
+using Exiled.API.Features;
 using MapGeneration;
 using NorthwoodLib.Pools;
 using ProjectMER.Features.Enums;
@@ -99,16 +100,5 @@ public static class RoomExtensions
 			return Quaternion.Euler(eulerAngles);
 
 		return room.Transform.rotation * Quaternion.Euler(eulerAngles);
-	}
-	
-	public static ExtendedRoomName GetExtendedRoomName(this Room room)
-	{
-		var name = (ExtendedRoomName)room.Name;
-		if (name != ExtendedRoomName.Unnamed)
-			return name;
-
-		var str = room.GameObject.name.Remove(room.GameObject.name.Length - 7).Replace("_", string.Empty);
-		Enum.TryParse(str, true, out name);
-		return name;
 	}
 }

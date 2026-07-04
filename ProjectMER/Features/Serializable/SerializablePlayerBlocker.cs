@@ -1,4 +1,5 @@
 ﻿using AdminToys;
+using Exiled.API.Enums;
 using LabApi.Features.Wrappers;
 using Mirror;
 using ProjectMER.Features.Extensions;
@@ -20,7 +21,7 @@ public class SerializablePlayerBlocker : SerializableObject, IIndicatorDefinitio
     
     private PrimitiveObjectToy? _hitBox = null;
     
-    public override GameObject SpawnOrUpdateObject(Room? room = null, GameObject? instance = null)
+    public override GameObject SpawnOrUpdateObject(Exiled.API.Features.Room? room = null, GameObject? instance = null)
     {
         PrimitiveObjectToy primitive = instance == null
             ? UnityEngine.Object.Instantiate(PrefabManager.PrimitiveObject)
@@ -43,17 +44,17 @@ public class SerializablePlayerBlocker : SerializableObject, IIndicatorDefinitio
         
         if (ItemsAllowed && BulletsAllowed)
         {
-            primitive.gameObject.layer = LayerMask.NameToLayer("InvisibleCollider");
+            primitive.gameObject.layer = (int)LayerMasks.InvisibleCollider;
         }
         else if (ItemsAllowed)
         {
-            primitive.gameObject.layer = LayerMask.NameToLayer("InvisibleCollider");
+            primitive.gameObject.layer = (int)LayerMasks.InvisibleCollider;
             if (_hitBox == null)
             {
                 _hitBox = GameObject.Instantiate(PrefabManager.PrimitiveObject, primitive.transform);
                 _hitBox.NetworkPrimitiveType = PrimitiveType;
                 _hitBox.PrimitiveFlags = PrimitiveFlags.Collidable;
-                _hitBox.gameObject.layer = LayerMask.NameToLayer("Hitbox");
+                _hitBox.gameObject.layer = (int)LayerMasks.Hitbox;
                 _hitBox.transform.SetPositionAndRotation(position, rotation);
                 _hitBox.transform.localScale = Scale - new Vector3(0.01f, 0.01f, 0.01f);
                 NetworkServer.Spawn(_hitBox.gameObject);
@@ -61,11 +62,11 @@ public class SerializablePlayerBlocker : SerializableObject, IIndicatorDefinitio
         }
         else if (BulletsAllowed)
         {
-            primitive.gameObject.layer = LayerMask.NameToLayer("Fence");
+            primitive.gameObject.layer = (int)LayerMasks.Fence;
         }
         else
         {
-            primitive.gameObject.layer = LayerMask.NameToLayer("Default");
+            primitive.gameObject.layer = (int)LayerMasks.Default;
         }
 
         primitive.NetworkPrimitiveFlags = PrimitiveFlags.Collidable;
@@ -76,7 +77,7 @@ public class SerializablePlayerBlocker : SerializableObject, IIndicatorDefinitio
         return primitive.gameObject;
     }
 
-    public GameObject SpawnOrUpdateIndicator(Room room, GameObject? instance = null)
+    public GameObject SpawnOrUpdateIndicator(Exiled.API.Features.Room room, GameObject? instance = null)
     {
         PrimitiveObjectToy root;
         Vector3 position = room.GetAbsolutePosition(Position);
