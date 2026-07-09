@@ -1,5 +1,4 @@
-using LabApi.Features.Wrappers;
-
+using PlayerRoles.FirstPersonControl;
 using ProjectMER.Features.Serializable;
 
 using UnityEngine;
@@ -8,7 +7,9 @@ namespace ProjectMER.Features.Objects;
 
 public class TeleportObject : MonoBehaviour
 {
-    private readonly Dictionary<Player, DateTime> cooldowns = [];
+	public static readonly Dictionary<string, TeleportObject> Registry = new Dictionary<string, TeleportObject>();
+	
+    private readonly Dictionary<ReferenceHub, float> cooldowns = [];
 
     private MapEditorObject _mapEditorObject;
 
@@ -18,47 +19,74 @@ public class TeleportObject : MonoBehaviour
     {
         _mapEditorObject = GetComponent<MapEditorObject>();
         Base = (SerializableTeleport)_mapEditorObject.Base;
+        Register();
+    }
+    
+    private void OnEnable()
+    {
+	    if (_mapEditorObject != null)
+	    {
+		    Register();
+	    }
+    }
+
+    private void OnDisable()
+    {
+	    Unregister();
+    }
+    
+    private void Register()
+    {
+	    if (_mapEditorObject != null && !string.IsNullOrEmpty(_mapEditorObject.Id))
+	    {
+		    Registry[_mapEditorObject.Id] = this;
+	    }
+    }
+    
+    private void Unregister()
+    {
+	    if (_mapEditorObject != null && !string.IsNullOrEmpty(_mapEditorObject.Id))
+	    {
+		    Registry.Remove(_mapEditorObject.Id);
+	    }
     }
 
     public TeleportObject? GetRandomTarget()
-	{
-        if (Base.Targets.Count == 0)
-            return null;
+    {
+	    if (Base.Targets.Count == 0)
+		    return null;
 
-        string targetId = Base.Targets.RandomItem();
+	    string targetId = Base.Targets.RandomItem();
 
-		foreach (TeleportObject teleportObject in FindObjectsByType<TeleportObject>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
-		{
-			if (teleportObject._mapEditorObject.Id != targetId)
-				continue;
-
-			return teleportObject;
-		}
-
-		return null;
-	}
+	    if (!Registry.TryGetValue(targetId, out TeleportObject target)) 
+		    return null;
+	    
+	    return target.gameObject.activeInHierarchy ? target : null;
+    }
 
 	public void OnTriggerEnter(Collider other)
 	{
         if (!other.CompareTag("Player"))
             return;
 
-        Player? player = Player.Get(other.gameObject);
+        ReferenceHub? player = ReferenceHub.GetHub(other.gameObject);
 		if (player is null)
 			return;
 
-        if (cooldowns.TryGetValue(player, out DateTime next) && next > DateTime.Now)
-            return;
+		if (cooldowns.TryGetValue(player, out float next) && next > Time.time)
+			return;
 
         TeleportObject? target = GetRandomTarget();
 		if (target == null)
 			return;
 
-        DateTime cooldownUntil = DateTime.Now.AddSeconds(Base.Cooldown);
+        float cooldownUntil = Time.time + Base.Cooldown;
         cooldowns[player] = cooldownUntil;
         target.cooldowns[player] = cooldownUntil;
-
-        player.Position = target.gameObject.transform.position;
-		player.LookRotation = target.gameObject.transform.eulerAngles;
+        
+        Transform targetTransform = target.transform;
+        
+        player.TryOverridePosition(targetTransform.position);
+        player.TryOverrideRotation(targetTransform.eulerAngles);
 	}
 }
