@@ -164,7 +164,7 @@ public class SerializableSchematic : SerializableObject, IIndicatorDefinition
 		{
 			root = UnityEngine.Object.Instantiate(PrefabManager.PrimitiveObject);
 			root.NetworkPrimitiveFlags = PrimitiveFlags.Visible;
-			root.NetworkMaterialColor = new Color(2, 0, 0, 0.5f);
+			root.NetworkMaterialColor = new Color(2, 0, 0, 0.2f);
 			root.NetworkPrimitiveType = PrimitiveType.Cube;
 		}
 		else
