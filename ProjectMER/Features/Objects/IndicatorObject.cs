@@ -29,10 +29,8 @@ public class IndicatorObject : MapEditorObject
 			Dictionary.Add(indicator, mapEditorObject);
 		}
 
-		if (Dictionary[indicator].TryGetComponent(out WaypointToy waypoint))
-		{
+		if (mapEditorObject.TryGetComponent(out WaypointToy waypoint))
 			waypoint.NetworkVisualizeBounds = true;
-		}
 
 		return true;
 	}
@@ -43,11 +41,8 @@ public class IndicatorObject : MapEditorObject
 		if (mapEditorObject.Base is not IIndicatorDefinition _)
 			return false;
 
-		if (!Dictionary.ContainsValue(mapEditorObject))
-			return false;
-
-		indicator = Dictionary.First(x => x.Value == mapEditorObject).Key;
-		return true;
+		indicator = Dictionary.FirstOrDefault(x => x.Value == mapEditorObject).Key;
+		return indicator is not null;
 	}
 
 	public static bool TryDestroyIndicator(MapEditorObject mapEditorObject)
@@ -55,12 +50,11 @@ public class IndicatorObject : MapEditorObject
 		if (!TryGetIndicator(mapEditorObject, out IndicatorObject indicator))
 			return false;
 
-		if (Dictionary[indicator].TryGetComponent(out WaypointToy waypoint))
-		{
-			waypoint.NetworkVisualizeBounds = false;
-		}
-
 		Dictionary.Remove(indicator);
+
+		if (mapEditorObject && mapEditorObject.TryGetComponent(out WaypointToy waypoint))
+			waypoint.NetworkVisualizeBounds = false;
+
 		indicator.Destroy();
 		return true;
 	}
@@ -88,5 +82,9 @@ public class IndicatorObject : MapEditorObject
 		}
 	}
 
-	public void Update() => transform.position = Dictionary[this].transform.position;
+	public void Update()
+	{
+		if (Dictionary.TryGetValue(this, out MapEditorObject mapEditorObject) && mapEditorObject)
+			transform.position = mapEditorObject.transform.position;
+	}
 }
