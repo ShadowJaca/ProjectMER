@@ -9,6 +9,9 @@ public class Config
 
 	[Description("Whether the object will be auto selected when spawning it.")]
 	public bool AutoSelect { get; set; } = true;
+	
+	[Description("The global cooldown for entering teleport (in seconds)")]
+	public float GlobalTeleportCooldown { get; set; } = 1.6f;
 
 	[Description("Enable/disable backward compatibility with the official version of MER (custom objects are converted to ToolGun objects when saving the map)")]
 	public bool BackwardСompatibility { get; set; } = false;

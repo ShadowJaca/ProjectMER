@@ -10,6 +10,7 @@ public class TeleportObject : MonoBehaviour
 	public static readonly Dictionary<string, TeleportObject> Registry = new Dictionary<string, TeleportObject>();
 	
     private readonly Dictionary<ReferenceHub, float> cooldowns = [];
+    private static readonly Dictionary<ReferenceHub, float> globalCooldowns = new Dictionary<ReferenceHub, float>();
 
     private MapEditorObject _mapEditorObject;
 
@@ -72,6 +73,9 @@ public class TeleportObject : MonoBehaviour
         ReferenceHub? player = ReferenceHub.GetHub(other.gameObject);
 		if (player is null)
 			return;
+		
+		if (globalCooldowns.TryGetValue(player, out float globalNext) && globalNext > Time.time)
+			return;
 
 		if (cooldowns.TryGetValue(player, out float next) && next > Time.time)
 			return;
@@ -81,6 +85,7 @@ public class TeleportObject : MonoBehaviour
 			return;
 
         float cooldownUntil = Time.time + Base.Cooldown;
+        globalCooldowns[player] = Time.time + ProjectMER.Singleton.Config.GlobalTeleportCooldown;
         cooldowns[player] = cooldownUntil;
         target.cooldowns[player] = cooldownUntil;
         
