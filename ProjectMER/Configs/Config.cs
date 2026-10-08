@@ -10,8 +10,17 @@ public class Config
 	[Description("Whether the object will be auto selected when spawning it.")]
 	public bool AutoSelect { get; set; } = true;
 	
-	[Description("The global cooldown for entering teleport (in seconds)")]
-	public float GlobalTeleportCooldown { get; set; } = 1.6f;
+	[Description("The global cooldown for entering teleport (in seconds). It is activated after a player passes through GlobalTeleportPassesBeforeCooldown teleports in a row.")]
+	public float GlobalTeleportCooldown { get; set; } = 2f;
+
+	[Description("The number of consecutive teleport passes after which the global cooldown is activated.")]
+	public int GlobalTeleportPassesBeforeCooldown { get; set; } = 2;
+
+	[Description("The extra time (in seconds) added to the global cooldown for each further consecutive teleport pass.")]
+	public float GlobalTeleportExtraCooldownPerPass { get; set; } = 1f;
+
+	[Description("The time window (in seconds) for counting consecutive teleport passes. The count resets if this time passes since the last pass in the streak.")]
+	public float GlobalTeleportWindow { get; set; } = 10f;
 
 	[Description("Enable/disable backward compatibility with the official version of MER (custom objects are converted to ToolGun objects when saving the map)")]
 	public bool BackwardСompatibility { get; set; } = false;

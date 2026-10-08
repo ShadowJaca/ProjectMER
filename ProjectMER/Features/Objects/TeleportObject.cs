@@ -1,4 +1,5 @@
 using PlayerRoles.FirstPersonControl;
+using ProjectMER.Configs;
 using ProjectMER.Features.Serializable;
 
 using UnityEngine;
@@ -11,6 +12,7 @@ public class TeleportObject : MonoBehaviour
 	
     private readonly Dictionary<ReferenceHub, float> cooldowns = [];
     private static readonly Dictionary<ReferenceHub, float> globalCooldowns = new Dictionary<ReferenceHub, float>();
+    private static readonly Dictionary<ReferenceHub, (float LastPass, int Count)> globalStreaks = new Dictionary<ReferenceHub, (float LastPass, int Count)>();
 
     private MapEditorObject _mapEditorObject;
 
@@ -84,8 +86,18 @@ public class TeleportObject : MonoBehaviour
 		if (target == null)
 			return;
 
+        if (!globalStreaks.TryGetValue(player, out (float LastPass, int Count) streak) || Time.time - streak.LastPass > ProjectMER.Singleton.Config.GlobalTeleportWindow)
+            streak = (Time.time, 0);
+
+        streak.LastPass = Time.time;
+        streak.Count++;
+        globalStreaks[player] = streak;
+
+        Config config = ProjectMER.Singleton.Config;
+        if (streak.Count >= config.GlobalTeleportPassesBeforeCooldown)
+            globalCooldowns[player] = Time.time + config.GlobalTeleportCooldown + (streak.Count - config.GlobalTeleportPassesBeforeCooldown) * config.GlobalTeleportExtraCooldownPerPass;
+
         float cooldownUntil = Time.time + Base.Cooldown;
-        globalCooldowns[player] = Time.time + ProjectMER.Singleton.Config.GlobalTeleportCooldown;
         cooldowns[player] = cooldownUntil;
         target.cooldowns[player] = cooldownUntil;
         
